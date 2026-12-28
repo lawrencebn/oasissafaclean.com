@@ -29,17 +29,19 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "LocalBusiness",
- "name": "Oasis Safa Clean",
+ "@type": "Service",
+ "name": "Cleaning services in Dubai",
+ "serviceType": "Home, office and commercial cleaning",
  "url": "https://oasissafaclean.com/dubai-cleaning-services/",
- "image": "https://oasissafaclean.com/assets/oasis-logo.png",
- "email": "oasissafaclean@gmail.com",
- "telephone": "+971588741261",
- "areaServed": {
-  "@type": "City",
-  "name": "Dubai"
- },
- "description": "Professional home, office, Airbnb, holiday-home and recurring commercial cleaning in Dubai. Request a quote or book on WhatsApp."
+ "areaServed": {"@type": "City", "name": "Dubai"},
+ "provider": {
+  "@type": "Organization",
+  "name": "Oasis Safa Clean",
+  "url": "https://oasissafaclean.com/",
+  "logo": "https://oasissafaclean.com/assets/oasis-logo.png",
+  "email": "oasissafaclean@gmail.com",
+  "telephone": "+971588741261"
+ }
 }
 </script>
 </head>
@@ -56,8 +58,9 @@
     <div class="links" id="site-menu">
       <a href="/#how-we-work">How we work</a>
       <a href="/#services">Services</a>
-      <a href="/#areas">Service areas</a>
       <a href="/#pricing">Rates</a>
+      <a href="/#areas">Service areas</a>
+      <a href="/#reviews">Reviews</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-primary" href="https://forms.gle/4gmu3NQn4tCu8wYdA" target="_blank" rel="noopener">Get a free quote<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -75,6 +78,7 @@
           <a class="btn btn-primary" href="https://wa.me/971588741261?text=Hi%20Oasis%20Safa%20Clean%2C%20I%27d%20like%20to%20book%20cleaning%20in%20Dubai" target="_blank" rel="noopener">Book on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn-line" href="https://forms.gle/4gmu3NQn4tCu8wYdA" target="_blank" rel="noopener">Request a cleaning quote<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
+        <p class="note"><a href="/#pricing">See all rates</a>. Your price is confirmed before we arrive.</p>
       </div>
       <div class="hero-logo-wrap"><img class="hero-logo" src="/assets/oasis-logo-440.webp" srcset="/assets/oasis-logo-440.webp 440w, /assets/oasis-logo-880.webp 880w" sizes="(max-width:680px) 58vw, (max-width:960px) 320px, 430px" width="880" height="880" alt="Oasis Safa Clean logo. Fresh. Clean. Trusted." fetchpriority="high"></div>
     </div>
@@ -94,31 +98,36 @@
 
   <section class="tint">
     <div class="shell city-video">
-      <div><h2>Watch how a visit works</h2><p>See our team at work in homes and offices. Your first home clean in Dubai is AED 144 for one cleaner for three hours. Tasks depend on the service you book.</p></div>
-      <div class="player">
-        <video id="visit-video" controls muted loop playsinline preload="none" width="1280" height="720" poster="/assets/how-we-work-poster.jpg" aria-label="How Oasis Safa Clean works. The team cleans a living room, kitchen and office, then reviews a checklist with the client.">
+      <div>
+        <h2>Watch how a visit works</h2>
+        <p>We bring standard supplies, clean each agreed area and finish with a final check.</p>
+        <p class="caption">This AI-generated demonstration shows a typical visit. Your booking determines the team size and tasks.</p>
+      </div>
+      <div>
+        <div class="player">
+        <video controls playsinline preload="none" width="1280" height="720" poster="/assets/how-we-work-poster.jpg" aria-label="A typical Oasis Safa Clean visit, from arrival to final check. Narrated demonstration with English captions.">
           <source src="/assets/how-we-work-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
           <source src="/assets/how-we-work-720.mp4" type="video/mp4">
-          <track kind="captions" src="/assets/how-we-work-en.vtt" srclang="en" label="English">
+          <track kind="captions" src="/assets/how-we-work-captions.vtt" srclang="en" label="English">
           <a href="/assets/how-we-work-720.mp4">Watch the video</a>
         </video>
-        <div class="film-actions">
-          <button type="button" class="film-sound" aria-controls="visit-video" hidden>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
-            <span>Play with sound</span>
-          </button>
-          <a class="btn btn-primary" href="https://wa.me/971588741261?text=Hi%20Oasis%20Safa%20Clean%2C%20may%20I%20get%20a%20quote%20for%20my%20first%20three-hour%20home%20clean%20in%20Dubai%3F" target="_blank" rel="noopener">WhatsApp quote<span class="sr-only"> (opens in a new tab)</span></a>
+        <button class="play" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.200v13.600L19 12Z"/></svg>Play the demonstration</button>
         </div>
-        <details class="film-transcript">
-          <summary>Video transcript <span>29 seconds</span></summary>
-          <p><i>A chime sounds over soft music. A portrait appears beside the words “Three hours. All yours.”</i></p>
-          <p>What would you do with three hours to yourself?</p>
-          <p><i>Two cleaners arrive, dust, vacuum, wipe the kitchen counters, mop and clean office windows.</i></p>
-          <p>At Oasis Safa Clean, we take care of the dust, the floors, and those little fingerprints that keep coming back.</p>
-          <p>In Dubai, Abu Dhabi and Sharjah, your first three-hour home clean is just a hundred and forty-four dirhams, with one cleaner.</p>
-          <p><i>Four clicks accompany the final checklist. The screen shows 20% off the first home clean, AED 144, and WhatsApp +971 58 874 1261.</i></p>
-          <p>Message us on WhatsApp for a free quote.</p>
-        </details>
+        <div class="film-book">
+            <span><b>AED 144</b> for your first home clean<br>One cleaner for three hours</span>
+            <a class="btn btn-primary" href="https://wa.me/971588741261?text=Hi%20Oasis%20Safa%20Clean%2C%20can%20I%20get%20a%20quote%20for%20my%20first%20three-hour%20home%20clean%20in%20Dubai%20with%20one%20cleaner%20for%20AED%20144%3F" target="_blank" rel="noopener">Get a WhatsApp quote<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        <details class="transcript">
+            <summary>Video transcript</summary>
+            <p><i>Soft music and footsteps. Two cleaners arrive with supplies.</i></p>
+            <p>What would you do with three hours to yourself?</p>
+            <p><i>A vacuum runs. A cleaner sprays and wipes a worktop, then the floor is mopped.</i></p>
+            <p>At Oasis Safa Clean, we take care of the dust, the floors, and those little fingerprints that keep coming back.</p>
+            <p><i>A squeegee slides down a window. A cleaner checks the list with the client.</i></p>
+            <p>In Dubai, Abu Dhabi and Sharjah, your first three-hour home clean is just a hundred and forty-four dirhams, with one cleaner.</p>
+            <p><i>Four team members appear with the first-visit offer and WhatsApp number +971 58 874 1261.</i></p>
+            <p>Message us on WhatsApp for a free quote.</p>
+          </details>
       </div>
     </div>
   </section>
@@ -136,8 +145,8 @@
   </section>
 
   <section class="tint">
-    <div class="shell">
-      <div class="intro"><h2>Before you book in Dubai</h2></div>
+    <div class="shell faq-grid">
+      <div class="intro"><h2>Before you book in Dubai</h2><p>Something else? <a href="#contact">Ask us directly</a>.</p></div>
       <div class="faq">
         <details><summary>Do you bring cleaning supplies?</summary><p>Yes. Ordinary supplies and basic equipment are included in the price, along with local transport within the agreed service area. Any exceptional materials or charges are confirmed with you before booking.</p></details>
         <details><summary>Can I arrange recurring cleaning?</summary><p>Yes. Recurring options are available for homes, offices, property portfolios and other commercial spaces.</p></details>
@@ -160,6 +169,7 @@
 <footer>
   <div class="shell foot">
     <div class="foot-brand"><img src="/assets/oasis-logo-144.webp" alt="" width="72" height="72" loading="lazy"><div>Fresh. Clean. Trusted.<br>© 2026 Oasis Safa Clean</div></div>
+    <ul class="foot-contact"><li><a href="/#reviews">Leave a review</a></li><li><a href="https://wa.me/971588741261?text=Hi%20Oasis%20Safa%20Clean%2C%20I%27d%20like%20to%20book%20cleaning%20in%20Dubai" target="_blank" rel="noopener">WhatsApp +971 58 874 1261<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="mailto:oasissafaclean@gmail.com">oasissafaclean@gmail.com</a></li></ul>
     <nav aria-label="Cities"><a href="/dubai-cleaning-services/">Dubai</a><a href="/abu-dhabi-cleaning-services/">Abu Dhabi</a><a href="/sharjah-cleaning-services/">Sharjah</a></nav>
   </div>
 </footer>

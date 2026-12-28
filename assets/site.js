@@ -47,57 +47,35 @@ if (tabs.length) {
   document.querySelector('.tabs').hidden = false;
 }
 
-// "How we work" video: plays silently while on screen, unless the visitor pauses it or prefers reduced motion
+// "How we work" video: starts only when the visitor presses play or picks a step
 const video = document.querySelector('.player video');
 if (video) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let onScreen = false, stoppedByVisitor = calm, autoPausing = false;
-  const play = () => video.play().catch(() => {});
-  const sound = document.querySelector('.film-sound');
-  const silent = () => video.muted || video.volume === 0;
-  const syncSound = () => {
-    // Only the silent preview repeats. Let the offer stay on screen after narration.
-    video.loop = silent();
-    sound.querySelector('span').textContent = video.ended ? 'Replay with sound'
-      : silent() ? 'Play with sound' : video.paused ? 'Resume with sound' : 'Mute';
+  const playBtn = document.querySelector('.player .play');
+  const play = () => {
+    playBtn.hidden = true;
+    video.controls = true;
+    // Keep the native controls available to retry if playback is blocked.
+    video.play().catch(() => {});
   };
-  sound.hidden = false;
-  sound.addEventListener('click', () => {
-    if (!silent() && !video.paused) {
-      video.muted = true;
-      return;
-    }
-    // Start the story at the beginning even if the silent preview is halfway through.
-    if (silent() || video.ended) video.currentTime = 0;
-    if (!video.volume) video.volume = 1;
-    video.muted = false;
-    play();
-  });
-  ['volumechange', 'play', 'pause', 'ended'].forEach(event => video.addEventListener(event, syncSound));
-  syncSound();
-  video.addEventListener('pause', () => {
-    if (!autoPausing && onScreen && !video.seeking) stoppedByVisitor = true;
-    autoPausing = false;
-  });
-  video.addEventListener('play', () => { stoppedByVisitor = false; });
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.intersectionRatio >= 0.45;
-    if (onScreen && silent() && !calm && !stoppedByVisitor) play();
-    else if (!onScreen && !video.paused) { autoPausing = true; video.pause(); }
-  }, { threshold: 0.45 }).observe(video);
+  // Until it starts, one labelled button stands in for the browser's own controls
+  video.controls = false;
+  playBtn.hidden = false;
+  playBtn.addEventListener('click', () => { play(); video.focus({ preventScroll: true }); });
 
   // Steps follow the video, and choosing one jumps to it
   const steps = [...document.querySelectorAll('.step')];
   const mark = () => {
     let current = 0;
-    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.5) current = i; });
+    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.05) current = i; });
     steps.forEach((s, i) => i === current ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
   };
   if (steps.length) { video.addEventListener('timeupdate', mark); video.addEventListener('seeked', mark); }
   steps.forEach(s => s.addEventListener('click', () => {
-    const go = () => { video.currentTime = Number(s.dataset.t); play(); };
-    if (video.readyState) go();
-    else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+    // Play inside the tap, or phones may block the sound. Jump once the length is known: WebKit freezes on an earlier jump.
+    const jump = () => { video.currentTime = Number(s.dataset.t); };
+    if (video.readyState) jump(); else video.addEventListener('loadedmetadata', jump, { once: true });
+    play();
     if (matchMedia('(max-width: 960px)').matches) video.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }));
 }
