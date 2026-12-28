@@ -1,0 +1,216 @@
+/* Oasis Safa Clean: shared styles for the home page and the city pages.
+   Colours are taken from the logo: navy ring, sky blue, pink. */
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --navy:#00246C;--deep:#001A4D;--blue:#3090E4;--blue-text:#1668B3;--sky:#DCECFC;--mist:#F3F8FE;
+  --pink:#FF82B4;--pink-hover:#FF9CC4;--blush:#FFE7F0;--white:#fff;
+  --ink:#14233F;--muted:#4D5D7C;--line:#D5E3F3;
+  --head:Marcellus,"Palatino Linotype",Palatino,Georgia,serif;
+  --body:Montserrat,ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;
+  --radius:18px;--max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:500 16px/1.6 var(--body);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+button,a,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:96px}
+.shell{width:min(100% - 40px,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:99;background:#fff;color:var(--navy);padding:10px 16px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* type */
+h1,h2{font-family:var(--head);font-weight:400;color:var(--navy);text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.06}
+h2{font-size:clamp(30px,3.7vw,46px);line-height:1.12}
+h3{font-size:18px;line-height:1.3;font-weight:700;color:var(--navy)}
+.intro{max-width:640px;margin-bottom:36px}
+.intro p{margin-top:12px;color:var(--muted);font-size:17px}
+
+/* buttons */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn-primary{background:var(--pink);color:var(--deep)}
+.btn-primary:hover{background:var(--pink-hover)}
+.btn-line{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-line:hover{background:var(--sky)}
+.on-navy .btn-line{border-color:#fff;color:#fff}
+.on-navy .btn-line:hover{background:rgba(255,255,255,.14)}
+.on-navy h2,.on-navy h3{color:#fff}
+.on-navy p{color:#D3E2F6}
+
+/* top */
+.offer-bar{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:9px 0}
+.offer-bar b{color:#FFB3D1}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);line-height:1}
+.brand img{width:60px;height:60px}
+.brand b{display:block;font:400 25px/1 var(--head);letter-spacing:.05em}
+.brand span span{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--blue-text)}
+.links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600;color:var(--navy)}
+.links a:not(.btn){text-decoration:none;padding:8px 0}
+.links a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:6px}
+.links .btn{min-height:44px;padding:8px 20px}
+.menu-btn{display:none}
+
+/* hero: the logo sits on the same three waves it is drawn with */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#fff,var(--mist))}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:60px 0 150px;position:relative;z-index:1}
+.hero .lede{margin:20px 0 28px;max-width:560px;font-size:18px;color:var(--muted)}
+.hero .note{margin-top:16px;font-size:14px;color:var(--muted)}
+.hero-logo{width:min(100%,430px);height:auto;margin-inline:auto}
+.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:130px}
+
+section{padding:84px 0}
+.tint{background:var(--mist)}
+.on-navy{background:var(--navy)}
+
+/* video + steps */
+.how{padding-top:72px}
+.how-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.player{border-radius:var(--radius);overflow:hidden;background:#EEF6FE;border:1px solid var(--line)}
+.player video{width:100%;height:auto;aspect-ratio:16/9}
+.steps{list-style:none;padding:0;display:grid;gap:4px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;width:100%;padding:11px 14px;border:0;border-radius:14px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.step:hover{background:rgba(48,144,228,.09)}
+.step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:800}
+.step b{display:block;color:var(--navy)}
+.step small{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+.step[aria-current]{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.step[aria-current] .n{background:var(--pink)}
+.how .caption{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.service{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.service svg{width:56px;height:56px}
+.service p{margin-top:4px;color:var(--muted);font-size:15px}
+.service.lead{grid-column:1/-1;grid-template-columns:84px 1fr;gap:24px;align-items:center;border:0;background:var(--blush);border-radius:var(--radius);padding:26px 30px;margin-bottom:22px}
+.service.lead svg{width:84px;height:84px}
+.service.lead h3{font-size:22px}
+.service.lead p{font-size:16px;max-width:620px}
+
+/* cities */
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.city{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-decoration:none;transition:border-color .15s}
+.city:hover{border-color:var(--blue)}
+.city h3{font:400 28px/1.1 var(--head)}
+.city p{margin:10px 0 18px;color:var(--muted);font-size:15px}
+.city strong{margin-top:auto;color:var(--blue-text);font-size:15px}
+.business{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;background:var(--navy);border-radius:var(--radius);padding:40px;margin-top:28px}
+.business p{margin-top:12px}
+.business .actions{flex-direction:column}
+
+/* rates */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px 20px}
+.tab{appearance:none;border:2px solid var(--line);background:#fff;color:var(--navy);font:700 15px/1.2 var(--body);padding:12px 20px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--blue)}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel[hidden]{display:none}
+.rates{border-top:2px solid var(--navy)}
+.rate{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.rate b{color:var(--navy);font-size:17px}
+.rate small{display:block;font-size:14px;color:var(--muted)}
+.rate .amount{font:400 25px/1.1 var(--head);color:var(--navy);white-space:nowrap;font-variant-numeric:lining-nums}
+.rate.first{background:var(--blush);padding-inline:18px;border-radius:12px;border-bottom-color:transparent}
+.price-note{margin-top:18px;max-width:760px;font-size:14px;color:var(--muted)}
+.first-offer{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:36px;padding:28px 32px;background:var(--blush);border-radius:var(--radius)}
+.first-offer h3{font:400 28px/1.15 var(--head)}
+.first-offer p{margin-top:6px;color:var(--muted)}
+.first-offer .btn{flex:none}
+
+/* booking */
+.booking{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.booking>div>p{margin-top:14px;color:var(--muted);font-size:17px}
+.checks{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;font-weight:600;color:var(--navy)}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;width:24px;height:24px}
+.book-steps{list-style:none;padding:0;counter-reset:s}
+.book-steps li{counter-increment:s;position:relative;padding:0 0 30px 66px}
+.book-steps li:before{content:counter(s);position:absolute;left:0;top:-6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800}
+.book-steps li:not(:last-child):after{content:"";position:absolute;left:21px;top:46px;bottom:14px;width:2px;background:var(--line)}
+.book-steps li:last-child{padding-bottom:0}
+.book-steps p{margin-top:4px;color:var(--muted)}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:20px 44px 20px 0;font-weight:700;color:var(--navy);font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+.faq details[open] summary:after{transform:translateY(5px) rotate(225deg)}
+.faq details p{padding:0 44px 22px 0;color:var(--muted)}
+
+/* contact + footer */
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.contact-card{display:block;padding:24px;border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);text-decoration:none;color:#fff;transition:background-color .15s}
+.contact-card:hover{background:rgba(255,255,255,.09)}
+.contact-card h3{font-size:15px;color:#FFB3D1}
+.contact-card b{display:block;margin-top:6px;font-size:18px;overflow-wrap:anywhere}
+.contact-card p{margin-top:6px;font-size:14px}
+footer{background:var(--deep);color:#C9D9F0;font-size:14px;padding:30px 0 96px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:#fff;text-underline-offset:4px}
+.foot-brand{display:flex;align-items:center;gap:16px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:10px 18px;border-radius:999px;background:#25D366;color:#04331A;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 22px rgba(0,26,77,.24)}
+.wa svg{width:22px;height:22px}
+.wa.away{visibility:hidden}
+
+/* city pages */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.trio>div{border-top:3px solid var(--pink);padding-top:18px}
+.trio p{margin-top:6px;color:var(--muted)}
+.city-hero .hero-grid{padding-bottom:140px}
+.city-hero h1{font-size:clamp(36px,4.8vw,58px)}
+.city-hero .hero-logo{width:min(100%,340px)}
+.city-video{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.city-video p{margin-top:12px;color:var(--muted);font-size:17px}
+
+@media(max-width:960px){
+  .js .menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:700 15px/1 var(--body);cursor:pointer}
+  .menu-btn svg{width:18px;height:18px}
+  .js .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;box-shadow:0 18px 30px rgba(0,26,77,.12)}
+  .js .links.open{display:flex}
+  .links{flex-wrap:wrap;gap:6px 18px}
+  .js .links a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .js .links .btn{margin-top:16px;min-height:50px}
+  .hero-grid,.how-grid,.booking,.city-video{grid-template-columns:minmax(0,1fr);gap:32px}
+  .business{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{padding:36px 0 118px}
+  .hero-logo{width:min(74vw,320px)}
+  .hero-logo-wrap{order:-1}
+  .waves{height:96px}
+  .cities,.contacts,.trio{grid-template-columns:minmax(0,1fr)}
+  .booking{gap:40px}
+}
+@media(max-width:680px){
+  .shell{width:min(100% - 32px,var(--max))}
+  section{padding:60px 0}
+  .how{padding-top:52px}
+  .nav{min-height:68px}
+  .brand img{width:52px;height:52px}
+  .brand b{font-size:21px}
+  .brand span span{font-size:10px}
+  .hero .actions .btn,.business .btn,.first-offer .btn,.city-page .actions .btn{width:100%}
+  .hero-logo,.city-hero .hero-logo{width:min(58vw,240px)}
+  .hero .lede{font-size:17px;margin:16px 0 24px}
+  .services{grid-template-columns:minmax(0,1fr)}
+  .service.lead{grid-template-columns:56px 1fr;gap:18px;padding:22px 20px}
+  .service.lead svg{width:56px;height:56px}
+  .business{padding:28px 22px}
+  .first-offer{flex-direction:column;align-items:stretch;padding:24px 22px}
+  .rate{gap:14px}
+  .rate .amount{font-size:21px}
+  .rate.first{padding-inline:14px}
+  .tab{padding:12px 16px}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
