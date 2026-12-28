@@ -52,12 +52,16 @@ const video = document.querySelector('.player video');
 if (video) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const playBtn = document.querySelector('.player .play');
-  const play = () => video.play().catch(() => { if (!video.currentTime) { playBtn.hidden = false; video.controls = false; } });
+  const play = () => {
+    playBtn.hidden = true;
+    video.controls = true;
+    // Keep the native controls available to retry if playback is blocked.
+    video.play().catch(() => {});
+  };
   // Until it starts, one labelled button stands in for the browser's own controls
   video.controls = false;
   playBtn.hidden = false;
-  playBtn.addEventListener('click', () => { video.controls = true; play(); video.focus({ preventScroll: true }); });
-  video.addEventListener('play', () => { playBtn.hidden = true; video.controls = true; });
+  playBtn.addEventListener('click', () => { play(); video.focus({ preventScroll: true }); });
 
   // Steps follow the video, and choosing one jumps to it
   const steps = [...document.querySelectorAll('.step')];
@@ -68,9 +72,9 @@ if (video) {
   };
   if (steps.length) { video.addEventListener('timeupdate', mark); video.addEventListener('seeked', mark); }
   steps.forEach(s => s.addEventListener('click', () => {
-    const go = () => { video.currentTime = Number(s.dataset.t); play(); };
-    if (video.readyState) go();
-    else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+    // Queue the start time before metadata loads and play within the tap for audible video.
+    video.currentTime = Number(s.dataset.t);
+    play();
     if (matchMedia('(max-width: 960px)').matches) video.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }));
 }
