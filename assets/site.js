@@ -8,16 +8,13 @@ if (menuBtn && menu) {
   };
   menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  menuBtn.closest('nav').addEventListener('focusout', e => {
+    if (e.relatedTarget && e.relatedTarget !== menuBtn && !menu.contains(e.relatedTarget)) setMenu(false);
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
-}
-
-// The floating WhatsApp button steps aside while the hero buttons are on screen, so it never covers them
-const wa = document.querySelector('.wa');
-const heroActions = document.querySelector('.hero .actions');
-if (wa && heroActions) {
-  new IntersectionObserver(([entry]) => wa.classList.toggle('away', entry.isIntersecting)).observe(heroActions);
+  document.documentElement.classList.add('js');
 }
 
 // Rates tabs
@@ -32,6 +29,10 @@ function showTab(tab, focus) {
   if (focus) tab.focus();
 }
 tabs.forEach((tab, i) => {
+  const panel = document.getElementById(tab.getAttribute('aria-controls'));
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
   tab.addEventListener('click', () => showTab(tab));
   tab.addEventListener('keydown', e => {
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -40,6 +41,11 @@ tabs.forEach((tab, i) => {
     showTab(tabs[(next + tabs.length) % tabs.length], true);
   });
 });
+// Leave the full, labelled rate list readable if the script cannot load.
+if (tabs.length) {
+  showTab(tabs[0]);
+  document.querySelector('.tabs').hidden = false;
+}
 
 // "How we work" video: plays silently while on screen, unless the visitor pauses it or prefers reduced motion
 const video = document.querySelector('.player video');
