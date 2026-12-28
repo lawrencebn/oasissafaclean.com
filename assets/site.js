@@ -72,8 +72,9 @@ if (video) {
   };
   if (steps.length) { video.addEventListener('timeupdate', mark); video.addEventListener('seeked', mark); }
   steps.forEach(s => s.addEventListener('click', () => {
-    // Queue the start time before metadata loads and play within the tap for audible video.
-    video.currentTime = Number(s.dataset.t);
+    // Play inside the tap, or phones may block the sound. Jump once the length is known: WebKit freezes on an earlier jump.
+    const jump = () => { video.currentTime = Number(s.dataset.t); };
+    if (video.readyState) jump(); else video.addEventListener('loadedmetadata', jump, { once: true });
     play();
     if (matchMedia('(max-width: 960px)').matches) video.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }));
