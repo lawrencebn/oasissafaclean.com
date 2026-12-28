@@ -47,22 +47,17 @@ if (tabs.length) {
   document.querySelector('.tabs').hidden = false;
 }
 
-// "How we work" video: plays silently while on screen, unless the visitor pauses it or prefers reduced motion
+// "How we work" video: starts only when the visitor presses play or picks a step
 const video = document.querySelector('.player video');
 if (video) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let onScreen = false, stoppedByVisitor = calm, autoPausing = false;
-  const play = () => video.play().catch(() => {});
-  video.addEventListener('pause', () => {
-    if (!autoPausing && onScreen && !video.seeking) stoppedByVisitor = true;
-    autoPausing = false;
-  });
-  video.addEventListener('play', () => { stoppedByVisitor = false; });
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    if (onScreen && !stoppedByVisitor) play();
-    else if (!onScreen && !video.paused) { autoPausing = true; video.pause(); }
-  }, { threshold: 0.45 }).observe(video);
+  const playBtn = document.querySelector('.player .play');
+  const play = () => video.play().catch(() => { if (!video.currentTime) { playBtn.hidden = false; video.controls = false; } });
+  // Until it starts, one labelled button stands in for the browser's own controls
+  video.controls = false;
+  playBtn.hidden = false;
+  playBtn.addEventListener('click', () => { video.controls = true; play(); video.focus({ preventScroll: true }); });
+  video.addEventListener('play', () => { playBtn.hidden = true; video.controls = true; });
 
   // Steps follow the video, and choosing one jumps to it
   const steps = [...document.querySelectorAll('.step')];
