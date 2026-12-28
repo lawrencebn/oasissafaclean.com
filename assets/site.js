@@ -47,14 +47,36 @@ if (video) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let onScreen = false, stoppedByVisitor = calm, autoPausing = false;
   const play = () => video.play().catch(() => {});
+  const sound = document.querySelector('.film-sound');
+  const silent = () => video.muted || video.volume === 0;
+  const syncSound = () => {
+    // Only the silent preview repeats. Let the offer stay on screen after narration.
+    video.loop = silent();
+    sound.querySelector('span').textContent = video.ended ? 'Replay with sound'
+      : silent() ? 'Play with sound' : video.paused ? 'Resume with sound' : 'Mute';
+  };
+  sound.hidden = false;
+  sound.addEventListener('click', () => {
+    if (!silent() && !video.paused) {
+      video.muted = true;
+      return;
+    }
+    // Start the story at the beginning even if the silent preview is halfway through.
+    if (silent() || video.ended) video.currentTime = 0;
+    if (!video.volume) video.volume = 1;
+    video.muted = false;
+    play();
+  });
+  ['volumechange', 'play', 'pause', 'ended'].forEach(event => video.addEventListener(event, syncSound));
+  syncSound();
   video.addEventListener('pause', () => {
     if (!autoPausing && onScreen && !video.seeking) stoppedByVisitor = true;
     autoPausing = false;
   });
   video.addEventListener('play', () => { stoppedByVisitor = false; });
   new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    if (onScreen && !stoppedByVisitor) play();
+    onScreen = entry.intersectionRatio >= 0.45;
+    if (onScreen && silent() && !calm && !stoppedByVisitor) play();
     else if (!onScreen && !video.paused) { autoPausing = true; video.pause(); }
   }, { threshold: 0.45 }).observe(video);
 
