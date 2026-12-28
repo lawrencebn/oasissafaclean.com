@@ -47,35 +47,34 @@ if (tabs.length) {
   document.querySelector('.tabs').hidden = false;
 }
 
-// "How we work" video: plays silently while on screen, unless the visitor pauses it or prefers reduced motion
+// "How we work" video: starts only when the visitor presses play or picks a step
 const video = document.querySelector('.player video');
 if (video) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let onScreen = false, stoppedByVisitor = calm, autoPausing = false;
-  const play = () => video.play().catch(() => {});
-  video.addEventListener('pause', () => {
-    if (!autoPausing && onScreen && !video.seeking) stoppedByVisitor = true;
-    autoPausing = false;
-  });
-  video.addEventListener('play', () => { stoppedByVisitor = false; });
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    if (onScreen && !stoppedByVisitor) play();
-    else if (!onScreen && !video.paused) { autoPausing = true; video.pause(); }
-  }, { threshold: 0.45 }).observe(video);
+  const playBtn = document.querySelector('.player .play');
+  const play = () => {
+    playBtn.hidden = true;
+    video.controls = true;
+    // Keep the native controls available to retry if playback is blocked.
+    video.play().catch(() => {});
+  };
+  // Until it starts, one labelled button stands in for the browser's own controls
+  video.controls = false;
+  playBtn.hidden = false;
+  playBtn.addEventListener('click', () => { play(); video.focus({ preventScroll: true }); });
 
   // Steps follow the video, and choosing one jumps to it
   const steps = [...document.querySelectorAll('.step')];
   const mark = () => {
     let current = 0;
-    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.5) current = i; });
+    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.05) current = i; });
     steps.forEach((s, i) => i === current ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
   };
   if (steps.length) { video.addEventListener('timeupdate', mark); video.addEventListener('seeked', mark); }
   steps.forEach(s => s.addEventListener('click', () => {
-    const go = () => { video.currentTime = Number(s.dataset.t); play(); };
-    if (video.readyState) go();
-    else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+    // Queue the start time before metadata loads and play within the tap for audible video.
+    video.currentTime = Number(s.dataset.t);
+    play();
     if (matchMedia('(max-width: 960px)').matches) video.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }));
 }
