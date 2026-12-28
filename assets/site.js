@@ -63,7 +63,7 @@ if (video) {
   const steps = [...document.querySelectorAll('.step')];
   const mark = () => {
     let current = 0;
-    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.5) current = i; });
+    steps.forEach((s, i) => { if (video.currentTime >= s.dataset.t - 0.05) current = i; });
     steps.forEach((s, i) => i === current ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
   };
   if (steps.length) { video.addEventListener('timeupdate', mark); video.addEventListener('seeked', mark); }
