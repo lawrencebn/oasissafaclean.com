@@ -79,3 +79,15 @@ if (video) {
     if (matchMedia('(max-width: 960px)').matches) video.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }));
 }
+
+// Let a future consent-managed analytics integration count enquiry clicks.
+// No identifiers, form contents, URLs or message text. No network requests.
+document.addEventListener('click', event => {
+  if (!Array.isArray(window.dataLayer)) return;
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const channel = link.hostname === 'wa.me' ? 'whatsapp'
+    : link.hostname === 'forms.gle' ? 'quote_form'
+    : link.protocol === 'mailto:' ? 'email' : null;
+  if (channel) window.dataLayer.push({event: 'contact_click', channel});
+});

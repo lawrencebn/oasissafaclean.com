@@ -285,3 +285,31 @@ footer{background:var(--deep);color:#C9D9F0;font-size:14px;padding:36px 0 40px}
 .review .permission{display:flex;align-items:flex-start;gap:12px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
 .permission input{flex:none;accent-color:var(--navy);width:21px;height:21px;margin:2px 0}
 .review .btn{font-family:var(--body);cursor:pointer;margin-top:16px}
+
+/* Service navigation and reading layouts */
+.local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.local-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;color:var(--navy);border:1px solid var(--line);border-radius:14px;background:white;font-weight:700;text-decoration:none}
+.local-links a::after{content:"→";color:var(--blue-text)}
+.local-links a:hover{border-color:var(--blue);background:var(--mist)}
+.visit{border-bottom:1px solid var(--line)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,6vw,84px);align-items:center}
+.trail{color:var(--muted);font-size:14px;font-weight:600;margin-bottom:22px}
+.trail span{margin:0 8px}
+.trail a,.quote-note a{color:var(--blue-text);text-underline-offset:4px}
+.visit h1{font-size:clamp(36px,4.6vw,60px)}
+.opening{font-size:18px;margin:20px 0 28px;max-width:62ch}
+.quote-note{background:white;border:1px solid var(--line);border-top:5px solid var(--pink);border-radius:var(--radius);padding:clamp(22px,3vw,36px)}
+.quote-note h2,.reading h2{font-size:clamp(26px,3vw,36px)}
+.quote-note p{margin:14px 0 18px}
+.quote-note a{font-weight:700}
+.reading{max-width:740px;font-size:17px;line-height:1.75}
+.reading p{margin-top:12px}
+.reading p+h2,.checklist li+li{margin-top:36px}
+.reading blockquote{margin:18px 0 0;border-left:4px solid var(--pink);padding:18px 24px;background:var(--mist)}
+.checklist{padding-left:36px}
+.checklist li::marker{font:400 26px var(--head);color:var(--blue-text)}
+@media(max-width:900px){
+  .visit-grid{grid-template-columns:minmax(0,1fr)}
+  .visit,.reading{padding:38px 0}
+  .opening,.reading{font-size:16px}
+}
